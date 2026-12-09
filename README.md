@@ -16,13 +16,22 @@ More apps follow as they're ready.
 
 ## Install
 
-Add the Geeko Tweaks repository once, then install the apps you want:
+Add the Geeko Tweaks repository once, then install the apps you want. On
+Tumbleweed:
 
 ```bash
-sudo zypper addrepo <repository URL, available once the OBS project exists> geeko-tweaks
+sudo zypper addrepo https://download.opensuse.org/repositories/home:/nhaas1234:/GeekoTweaks/openSUSE_Tumbleweed/home:nhaas1234:GeekoTweaks.repo
 sudo zypper refresh
 sudo zypper install geeko-tweaks-updater
 ```
+
+On other versions, replace `openSUSE_Tumbleweed` in the address with
+`openSUSE_Slowroll`, `openSUSE_Leap_16.1` or `openSUSE_Leap_16.0`.
+
+The first `zypper refresh` asks you to trust the repository's signing key
+(`home:nhaas1234 OBS Project`). Answer **a** (always trust). The packages are
+built and signed by the openSUSE Build Service:
+[home:nhaas1234:GeekoTweaks](https://build.opensuse.org/project/show/home:nhaas1234:GeekoTweaks).
 
 You can also browse and install them in Myrlyn or Discover. Updates arrive
 with your normal system updates. To remove an app:
@@ -62,7 +71,9 @@ uncommitted changes to tracked files, and writes the RPMs to
 1. In the app's repository, update its version and tag it: `git tag v0.8`, then
    `git push --tags`.
 2. Here, update `Version:` in its `.spec` and add an entry to its `.changes`.
-3. Upload both to the OBS project. OBS downloads the tagged source, builds for
+3. In the OBS checkout (`osc co home:nhaas1234:GeekoTweaks <package>`), copy in the
+   new `.spec`, `.changes` and the tagged source tarball from GitHub (`osc rm` the
+   old tarball, `osc add` the new one), then `osc ci`. OBS builds for
    each openSUSE version, signs the packages and publishes the repository.
 
 ## License
