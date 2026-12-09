@@ -12,6 +12,7 @@ declare -A source_dir=(
     [chameleon-updater]="$projects/chameleon-updater"
     [chameleon-tweaks]="$here"
     [chameleon-resolve-helper]="$projects/Chameleon-Resolve-Helper"
+    [chameleon-usb]="$projects/chameleon-usb"
 )
 
 packages=("$@")

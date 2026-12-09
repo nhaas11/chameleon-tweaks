@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Wed Dec  9 04:46:44 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon USB 0.1
+  * Formats USB drives and memory cards as exFAT, FAT32, NTFS or ext4
+    through UDisks; optional full erase; eject
