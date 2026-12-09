@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Chameleon Tweaks
+GenericName=System Tweaks
+Comment=Everyday system settings for openSUSE: install Chameleon apps
+Exec=chameleon-tweaks
+Icon=chameleon-tweaks
+Terminal=false
+Categories=System;Qt;
+Keywords=chameleon;tweaks;settings;apps;opensuse;
+StartupNotify=true

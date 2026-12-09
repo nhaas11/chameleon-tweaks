@@ -10,6 +10,7 @@ projects="$(dirname -- "$here")"
 # Package name -> the app's git folder next to this project
 declare -A source_dir=(
     [chameleon-updater]="$projects/chameleon-updater"
+    [chameleon-tweaks]="$here"
 )
 
 packages=("$@")

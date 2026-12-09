@@ -1,0 +1,7 @@
+-------------------------------------------------------------------
+Wed Dec  9 03:58:04 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon Tweaks 0.1
+  * Lists the chameleon-* apps of the Chameleon Tweaks repository
+    and installs, opens or removes them
+  * Offers to add the repository when it is missing

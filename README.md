@@ -10,6 +10,7 @@ the ones you want, the way YaST modules work.
 
 | Package | App | What it does |
 |---|---|---|
+| `chameleon-tweaks` | Chameleon Tweaks | Lists the Chameleon apps in the repository and installs, opens or removes them; new apps appear on their own ([source](app/)) |
 | `chameleon-updater` | Chameleon Updater | Checks for and installs system and Flatpak updates, with a tray icon and notifications ([source](https://github.com/nhaas11/chameleon-updater)) |
 
 More apps follow as they're ready.
@@ -22,8 +23,12 @@ Tumbleweed:
 ```bash
 sudo zypper addrepo https://download.opensuse.org/repositories/home:/nhaas1234:/ChameleonTweaks/openSUSE_Tumbleweed/home:nhaas1234:ChameleonTweaks.repo
 sudo zypper refresh
-sudo zypper install chameleon-updater
+sudo zypper install chameleon-tweaks
 ```
+
+Then open **Chameleon Tweaks** from the application menu and install the apps
+you want from there. Or install an app directly, for example
+`sudo zypper install chameleon-updater`.
 
 On other versions, replace `openSUSE_Tumbleweed` in the address with
 `openSUSE_Slowroll`, `openSUSE_Leap_16.1` or `openSUSE_Leap_16.0`.
@@ -37,15 +42,16 @@ You can also browse and install them in Myrlyn or Discover. Updates arrive
 with your normal system updates. To remove an app:
 `sudo zypper remove chameleon-updater`.
 
-If you installed the updater earlier with its `install.sh`, run its
-`uninstall.sh` first. Otherwise the old timer files in `/etc/systemd/system`
-shadow the packaged ones.
+If you installed the updater earlier with its `install.sh`, the package removes
+the old timer files it left in `/etc/systemd/system`, unless you edited them.
 
 ## How this project is organized
 
-Each app lives in its own git repository. This repository holds the packaging:
+Each app lives in its own git repository, except Chameleon Tweaks itself, whose
+source is in `app/` here. This repository holds the packaging:
 
 ```text
+app/                                   the Chameleon Tweaks app
 packages/<package>/<package>.spec      the RPM recipe for each app
 packages/<package>/<package>.changes   its change log in openSUSE format
 build-local.sh                         test-builds the packages on this computer
