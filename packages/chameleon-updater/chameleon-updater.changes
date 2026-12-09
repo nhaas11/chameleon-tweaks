@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec  9 05:05:40 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .10
+  * Preferences: "Open apps from Flathub first in Discover" makes Flathub
+    Discover's default source (works while PackageKit is turned off)
+  * The Discover option explains that openSUSE apps can't be installed
+    from Discover while PackageKit is off
+
+-------------------------------------------------------------------
 Wed Dec  9 03:20:41 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Remove the timer files that the updater's install.sh put in

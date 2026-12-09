@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.9
+Version:        0.10
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
