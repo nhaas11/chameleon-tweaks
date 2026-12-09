@@ -11,6 +11,7 @@ the ones you want, the way YaST modules work.
 | Package | App | What it does |
 |---|---|---|
 | `chameleon-tweaks` | Chameleon Tweaks | Lists the Chameleon apps in the repository and installs, opens or removes them; new apps appear on their own ([source](app/)) |
+| `chameleon-carry` | Chameleon Carry | Backs up your Plasma desktop (panels, widgets, themes, shortcuts, app settings) and restores it on another PC, with undo ([source](https://github.com/nhaas11/chameleon-carry)) |
 | `chameleon-resolve-helper` | Chameleon Resolve Helper | Installs, upgrades and manages DaVinci Resolve: finds the Blackmagic download, installs the libraries, NVIDIA setup ([source](https://codeberg.org/gumshoetech/Chameleon-Resolve-Helper)) |
 | `chameleon-updater` | Chameleon Updater | Checks for and installs system and Flatpak updates, with a tray icon and notifications ([source](https://github.com/nhaas11/chameleon-updater)) |
 | `chameleon-usb` | Chameleon USB | Formats USB drives and memory cards as exFAT, FAT32, NTFS or ext4; erase and eject ([source](https://github.com/nhaas11/chameleon-usb)) |

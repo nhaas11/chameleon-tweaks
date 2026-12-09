@@ -1,0 +1,7 @@
+-------------------------------------------------------------------
+Wed Dec  9 06:30:10 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon Carry 0.1
+  * Backs up Plasma panels, widgets, appearance, fonts, window settings,
+    shortcuts, app settings and input settings into one file; restores
+    them on another PC with wallpapers, path fixes and undo
