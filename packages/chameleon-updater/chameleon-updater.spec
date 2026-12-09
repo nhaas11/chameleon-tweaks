@@ -17,6 +17,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       polkit
 Requires:       python3-qt6
 Requires:       zypper
+Requires(post): coreutils
 Suggests:       flatpak
 # Called geeko-tweaks-updater before the rename to Chameleon Tweaks
 Provides:       geeko-tweaks-updater = %{version}-%{release}
@@ -63,19 +64,49 @@ chmod 755 %{buildroot}%{_bindir}/tumbleweed-updater
 %service_add_post tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer
 # On a first install, enable and start the timer at the end of the transaction (%%posttrans): when this
 # package replaces geeko-tweaks-updater, removing that package afterwards disables and stops the same timer.
+mkdir -p /run/%{name} || :
 if [ "$1" -eq 1 ]; then
-    mkdir -p /run/%{name} && touch /run/%{name}/first-install || :
+    touch /run/%{name}/first-install || :
+fi
+# The updater's install.sh put copies of the timer files in /etc/systemd/system, which override this package's.
+# Remove them, but only if they are unchanged copies of a released version (checksums below); keep edited ones.
+etc=/etc/systemd/system
+for unit in tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer; do
+    [ -f "$etc/$unit" ] && [ ! -L "$etc/$unit" ] || continue
+    case "$(sha256sum "$etc/$unit" 2>/dev/null | cut -d' ' -f1)" in
+        1bfb280fcf787403605b0533f3c09bdddc097782f41cfa8dee11897f8dfd4a10|\
+        aa531016cff1c44b61c76899cc62577001bc3210c718ce7ffc38858ee912d40e|\
+        487302789716f9dec1a983bf276ccead65b067bfd0412c52ec7596e96547562b|\
+        5ac1a4fbeec5bea3a12179268fd7cb9e8187cf14b5d191964dfb6fa78200cae8|\
+        acf545e463727e684280e9730a7fcf5f6fb1902ae2d5f71f95f938f765680799)
+            rm -f "$etc/$unit"
+            echo "Removed $etc/$unit, an old copy from the updater's install.sh."
+            ;;
+        *)
+            echo "Note: $etc/$unit was changed by hand; it overrides the packaged one. Left as it is."
+            ;;
+    esac
+done
+# If the timer was enabled through the removed copy, its link now points nowhere: enable it again below
+wants="$etc/timers.target.wants/tumbleweed-updater-refresh.timer"
+if [ -L "$wants" ] && [ ! -e "$wants" ]; then
+    rm -f "$wants"
+    touch /run/%{name}/reenable || :
 fi
 
 %posttrans
-if [ -e /run/%{name}/first-install ]; then
-    rm -rf /run/%{name}
-    if [ -d /run/systemd/system ]; then
+if [ -d /run/%{name} ]; then
+    if [ -d /run/systemd/system ] && { [ -e /run/%{name}/first-install ] || [ -e /run/%{name}/reenable ]; }; then
         # systemd reloads its units only after the whole transaction, so reload first
         systemctl daemon-reload >/dev/null 2>&1 || :
-        systemctl preset tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+        if [ -e /run/%{name}/first-install ]; then
+            systemctl preset tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+        else
+            systemctl enable tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+        fi
         systemctl start tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
     fi
+    rm -rf /run/%{name}
 fi
 
 %preun

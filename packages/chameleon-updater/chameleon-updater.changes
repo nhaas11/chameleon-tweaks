@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec  9 03:20:41 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Remove the timer files that the updater's install.sh put in
+  /etc/systemd/system, where they override the packaged ones, but
+  only unchanged copies of a released version; re-enable the timer
+  if it was enabled through them
+
+-------------------------------------------------------------------
 Wed Dec  9 01:54:41 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.9 (Chameleon Updater Beta .09)
