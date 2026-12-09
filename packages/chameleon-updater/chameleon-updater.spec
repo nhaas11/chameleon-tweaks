@@ -1,29 +1,31 @@
 #
-# spec file for package geeko-tweaks-updater
+# spec file for package chameleon-updater
 #
 # Copyright (c) 2026 Gumshoe.Tech
 # Released under the MIT License.
 #
 
-%define upstream leap-tumbleweed-updater
-Name:           geeko-tweaks-updater
-Version:        0.8
+Name:           chameleon-updater
+Version:        0.9
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
 Group:          System/Management
-URL:            https://github.com/nhaas11/%{upstream}
-Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{upstream}-%{version}.tar.gz
+URL:            https://github.com/nhaas11/%{name}
+Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  systemd-rpm-macros
 Requires:       polkit
 Requires:       python3-qt6
 Requires:       zypper
 Suggests:       flatpak
+# Called geeko-tweaks-updater before the rename to Chameleon Tweaks
+Provides:       geeko-tweaks-updater = %{version}-%{release}
+Obsoletes:      geeko-tweaks-updater < %{version}-%{release}
 BuildArch:      noarch
 %{?systemd_ordering}
 
 %description
-Part of Geeko Tweaks: everyday system settings for openSUSE.
+Part of Chameleon Tweaks: everyday system settings for openSUSE.
 
 A Qt 6 window for checking and installing updates on openSUSE Tumbleweed
 (zypper dup) and Leap (zypper update), with Flatpak updates, a system tray
@@ -31,7 +33,7 @@ icon with update notifications, and a timer that refreshes the repositories
 every 6 hours. System changes go through the desktop password dialog (pkexec).
 
 %prep
-%autosetup -n %{upstream}-%{version}
+%autosetup
 
 %build
 # Nothing to build: a Python script.
@@ -59,11 +61,21 @@ chmod 755 %{buildroot}%{_bindir}/tumbleweed-updater
 
 %post
 %service_add_post tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer
-# The preset only enables the timer; start it now on a first install instead of after the next boot.
-# systemd reloads its units only after the whole transaction, so reload first (needed after a remove + install).
-if [ "$1" -eq 1 ] && [ -d /run/systemd/system ]; then
-    systemctl daemon-reload >/dev/null 2>&1 || :
-    systemctl start tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+# On a first install, enable and start the timer at the end of the transaction (%%posttrans): when this
+# package replaces geeko-tweaks-updater, removing that package afterwards disables and stops the same timer.
+if [ "$1" -eq 1 ]; then
+    mkdir -p /run/%{name} && touch /run/%{name}/first-install || :
+fi
+
+%posttrans
+if [ -e /run/%{name}/first-install ]; then
+    rm -rf /run/%{name}
+    if [ -d /run/systemd/system ]; then
+        # systemd reloads its units only after the whole transaction, so reload first
+        systemctl daemon-reload >/dev/null 2>&1 || :
+        systemctl preset tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+        systemctl start tumbleweed-updater-refresh.timer >/dev/null 2>&1 || :
+    fi
 fi
 
 %preun

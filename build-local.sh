@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test-build Geeko Tweaks packages on this computer, from the apps' local git folders (including uncommitted changes).
+# Test-build Chameleon Tweaks packages on this computer, from the apps' local git folders (including uncommitted changes).
 # Usage: ./build-local.sh [package ...]   (default: all packages)
 # The RPMs land in build/RPMS/noarch/. The real builds run on the openSUSE Build Service.
 set -euo pipefail
@@ -9,7 +9,7 @@ projects="$(dirname -- "$here")"
 
 # Package name -> the app's git folder next to this project
 declare -A source_dir=(
-    [geeko-tweaks-updater]="$projects/leap-tumbleweed-updater"
+    [chameleon-updater]="$projects/chameleon-updater"
 )
 
 packages=("$@")

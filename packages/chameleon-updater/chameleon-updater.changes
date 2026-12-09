@@ -1,0 +1,17 @@
+-------------------------------------------------------------------
+Wed Dec  9 01:54:41 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.9 (Chameleon Updater Beta .09)
+  * Renamed from openSUSE Updater to Chameleon Updater, part of
+    Chameleon Tweaks; replaces geeko-tweaks-updater
+  * Enable and start the refresh timer at the end of the first install
+
+-------------------------------------------------------------------
+Wed Dec  9 01:32:01 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of openSUSE Updater Beta .08 (version 0.8),
+  as geeko-tweaks-updater
+  * Tumbleweed zypper dup / Leap zypper update with live output
+  * Flatpak updates, system tray with notifications
+  * Repository refresh timer every 6 hours, enabled and started on
+    install; it waits for a busy zypper instead of failing
