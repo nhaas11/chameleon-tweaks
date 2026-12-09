@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Wed Dec  9 04:14:37 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon Resolve Helper 0.3.0
+  * A window that installs, upgrades, checks, repairs and uninstalls
+    DaVinci Resolve; each step runs in a terminal window

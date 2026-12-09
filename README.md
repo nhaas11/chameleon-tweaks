@@ -11,6 +11,7 @@ the ones you want, the way YaST modules work.
 | Package | App | What it does |
 |---|---|---|
 | `chameleon-tweaks` | Chameleon Tweaks | Lists the Chameleon apps in the repository and installs, opens or removes them; new apps appear on their own ([source](app/)) |
+| `chameleon-resolve-helper` | Chameleon Resolve Helper | Installs, upgrades and manages DaVinci Resolve: finds the Blackmagic download, installs the libraries, NVIDIA setup ([source](https://codeberg.org/gumshoetech/Chameleon-Resolve-Helper)) |
 | `chameleon-updater` | Chameleon Updater | Checks for and installs system and Flatpak updates, with a tray icon and notifications ([source](https://github.com/nhaas11/chameleon-updater)) |
 
 More apps follow as they're ready.

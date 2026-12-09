@@ -11,6 +11,7 @@ projects="$(dirname -- "$here")"
 declare -A source_dir=(
     [chameleon-updater]="$projects/chameleon-updater"
     [chameleon-tweaks]="$here"
+    [chameleon-resolve-helper]="$projects/Chameleon-Resolve-Helper"
 )
 
 packages=("$@")
@@ -23,7 +24,7 @@ for pkg in "${packages[@]}"; do
     spec="$here/packages/$pkg/$pkg.spec"
     src="${source_dir[$pkg]:-}"
     [[ -f "$spec" && -n "$src" ]] || { echo "Unknown package: $pkg"; exit 1; }
-    version="$(rpmspec -q --qf '%{version}\n' "$spec" 2>/dev/null | head -1)"
+    version="$(rpmspec -q --srpm --qf '%{version}' "$spec" 2>/dev/null)"
     upstream="$(basename -- "$src")"
     # Include uncommitted changes to tracked files (git stash create makes a commit without touching anything)
     tree="$(git -C "$src" stash create)"
@@ -32,8 +33,12 @@ for pkg in "${packages[@]}"; do
     else
         tree=HEAD
     fi
+    # The archive gets the file name the spec expects (Source0's "#/name", else its last part)
+    source0="$(rpmspec -P "$spec" 2>/dev/null | awk '/^Source0:/ && !n++ {print $2}')"
+    tarball="${source0##*/}"
+    tarball="${tarball##*#}"
     git -C "$src" archive --format=tar.gz --prefix="$upstream-$version/" \
-        -o "$top/SOURCES/$upstream-$version.tar.gz" "$tree"
+        -o "$top/SOURCES/$tarball" "$tree"
     cp "$spec" "$top/SPECS/"
     rpmbuild --define "_topdir $top" -ba "$top/SPECS/$pkg.spec"
 done
