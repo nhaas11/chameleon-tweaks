@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-tweaks
-Version:        0.1
+Version:        0.2
 Release:        0
 Summary:        Install apps from Chameleon Tweaks: everyday system settings for openSUSE
 License:        MIT

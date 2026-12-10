@@ -21,8 +21,9 @@ from PyQt6.QtWidgets import (
 )
 
 APP_NAME = "Chameleon Tweaks"
-VERSION = "0.1"
-TAGLINE = "Everyday system settings for openSUSE"
+VERSION = "0.2"
+INTRO = ("Everyday system settings for openSUSE: items I created for myself to make KDE and Tumbleweed more "
+         "productive. I thought I would share them with everyone. I hope they can help you.")
 OWN_PACKAGE = "chameleon-tweaks"
 PACKAGE_PREFIX = "chameleon-"
 REPO_PATH = "/repositories/home:/nhaas1234:/ChameleonTweaks/"
@@ -94,7 +95,8 @@ def list_apps(alias: str) -> list[dict]:
         if not name.startswith(PACKAGE_PREFIX) or name == OWN_PACKAGE or name.endswith(("-debuginfo", "-debugsource")):
             continue
         apps[name] = {"package": name, "summary": item.get("summary", ""),
-                      "installed": item.get("status") == "installed"}
+                      # "other-version": installed, but not the repository's build (older, newer, or a local one)
+                      "installed": item.get("status") in ("installed", "other-version")}
     return sorted(apps.values(), key=lambda a: a["package"])
 
 
@@ -216,7 +218,8 @@ class TweaksWindow(QMainWindow):
         font.setBold(True)
         title.setFont(font)
         titles.addWidget(title)
-        tagline = QLabel(TAGLINE)
+        tagline = QLabel(INTRO)
+        tagline.setWordWrap(True)
         tagline.setStyleSheet("color: palette(placeholder-text);")
         titles.addWidget(tagline)
         head.addLayout(titles, 1)
@@ -235,10 +238,26 @@ class TweaksWindow(QMainWindow):
         self.add_repo_button.setVisible(False)
         outer.addWidget(self.add_repo_button, 0, Qt.AlignmentFlag.AlignLeft)
 
+        # The apps, in a box of their own; the box scrolls when the list is longer than the window
+        box = QFrame()
+        box.setObjectName("AppsBox")
+        # An explicit border: the theme's own frame is too faint to see
+        box.setStyleSheet("#AppsBox { border: 2px solid palette(mid); border-radius: 10px; }")
+        box_layout = QVBoxLayout(box)
+        box_layout.setContentsMargins(12, 10, 4, 10)
+        box_layout.setSpacing(8)
+        box_title = QLabel("Apps")
+        box_font = box_title.font()
+        box_font.setPointSizeF(box_font.pointSizeF() * 1.15)
+        box_font.setBold(True)
+        box_title.setFont(box_font)
+        box_layout.addWidget(box_title)
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
-        outer.addWidget(self.scroll, 1)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        box_layout.addWidget(self.scroll, 1)
+        outer.addWidget(box, 1)
 
         self.status = QLabel()
         self.status.setStyleSheet("color: palette(placeholder-text);")
@@ -261,7 +280,7 @@ class TweaksWindow(QMainWindow):
         self.alias = find_repo_alias()
         holder = QWidget()
         column = QVBoxLayout(holder)
-        column.setContentsMargins(0, 0, 0, 0)
+        column.setContentsMargins(0, 0, 8, 0)      # room between the cards and the scroll bar
         column.setSpacing(10)
         self.add_repo_button.setVisible(False)
         self.refresh_button.setEnabled(self.alias is not None and not self.busy())

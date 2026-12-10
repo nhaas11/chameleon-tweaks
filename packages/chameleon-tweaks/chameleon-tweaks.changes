@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 10 05:28:26 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * The apps are shown in a box of their own that scrolls when the
+    list is longer than the window
+  * New introduction text
+  * The apps box has a visible border
+  * Apps installed from a different build (for example a local
+    one) now show Open and Remove instead of Install
+
+-------------------------------------------------------------------
 Wed Dec  9 03:58:04 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon Tweaks 0.1
