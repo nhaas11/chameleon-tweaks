@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Thu Dec 10 06:10:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.3
+  * Catalogs: administrators can list their own apps in JSON files in
+    /etc/chameleon-tweaks/catalogs.d (or /usr/share/chameleon-tweaks/
+    catalogs.d for packages). Each catalog shows in its own box and
+    names a repository (optional) and the packages to offer
+  * A catalog's repository key is checked against the fingerprint
+    in the catalog before it's trusted
+  * Catalog files must be owned by root; problems are shown instead
+    of being ignored
+  * A catalog can hide the Chameleon apps
+  * Settings menu: choose which lists to show (for you only;
+    nothing is installed or removed)
+  * Apps with several menu entries open the main one (Konsole)
+  * Example catalog in /usr/share/doc/packages/chameleon-tweaks
+
+-------------------------------------------------------------------
 Thu Dec 10 05:28:26 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.2

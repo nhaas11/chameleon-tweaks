@@ -1,0 +1,16 @@
+{
+  "name": "Example Company IT",
+  "description": "Apps approved by the IT department. Questions? Contact the help desk.",
+  "repository": {
+    "alias": "example-it",
+    "name": "Example Company Apps",
+    "url": "https://repo.example.com/apps/$folder/",
+    "gpg_fingerprint": "0123 4567 89AB CDEF 0123  4567 89AB CDEF 0123 4567"
+  },
+  "apps": [
+    {"package": "example-vpn", "name": "Company VPN", "description": "Connect to the office network"},
+    {"package": "remmina", "name": "Remote Desktop", "description": "Connect to Windows and Linux desktops"},
+    {"package": "MozillaThunderbird", "name": "Email"}
+  ],
+  "hide_chameleon_apps": false
+}
