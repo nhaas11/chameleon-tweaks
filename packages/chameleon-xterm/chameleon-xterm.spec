@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-xterm
-Version:        0.1
+Version:        0.2
 Release:        0
 Summary:        SSH server list with Konsole and saved passwords
 License:        MIT

@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Thu Dec 10 07:00:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * Line numbers next to the terminal, counting up as lines are added;
+    Settings > Show Line Numbers turns them on or off (remembered)
+  * File > Export Terminal Session: All (the whole history, as text
+    or HTML) or Selected Text (to a text file; the clipboard is kept)
+  * File > Quit
+
+-------------------------------------------------------------------
 Thu Dec 10 05:06:12 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon Xterm 0.1
