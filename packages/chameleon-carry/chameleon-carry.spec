@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-carry
-Version:        0.1
+Version:        0.2
 Release:        0
 Summary:        Back up your Plasma desktop and bring it to another PC
 License:        MIT
@@ -17,6 +17,7 @@ Requires:       python3
 Requires:       python3-qt6
 Recommends:     dbus-1-tools
 Recommends:     kde-cli-tools6
+Recommends:     konsole
 BuildArch:      noarch
 
 %description

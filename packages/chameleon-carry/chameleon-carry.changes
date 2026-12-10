@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Thu Dec 10 04:28:49 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * New part "Your installed apps": the backup lists the openSUSE
+    packages you installed (with their repositories) and your Flatpak
+    apps; Restore > Reinstall Apps installs the ones the new PC is
+    missing, in a terminal window
+  * Log of every backup, restore, undo and app reinstall in
+    ~/.local/state/chameleon-carry/carry.log, shown in a Log tab
+
+-------------------------------------------------------------------
 Wed Dec  9 06:30:10 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon Carry 0.1
