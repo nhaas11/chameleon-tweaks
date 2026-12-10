@@ -1,0 +1,6 @@
+-------------------------------------------------------------------
+Thu Dec 10 05:06:12 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon Xterm 0.1
+  * SSH servers in a list, each connection in an embedded Konsole tab
+  * Passwords remembered in KWallet through ksshaskpass

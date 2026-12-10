@@ -15,6 +15,7 @@ the ones you want, the way YaST modules work.
 | `chameleon-resolve-helper` | Chameleon Resolve Helper | Installs, upgrades and manages DaVinci Resolve: finds the Blackmagic download, installs the libraries, NVIDIA setup ([source](https://codeberg.org/gumshoetech/Chameleon-Resolve-Helper)) |
 | `chameleon-updater` | Chameleon Updater | Checks for and installs system and Flatpak updates, with a tray icon and notifications ([source](https://github.com/nhaas11/chameleon-updater)) |
 | `chameleon-usb` | Chameleon USB | Formats USB drives and memory cards as exFAT, FAT32, NTFS or ext4; erase and eject ([source](https://github.com/nhaas11/chameleon-usb)) |
+| `chameleon-xterm` | Chameleon Xterm | Your SSH servers in a list; click one to connect in a Konsole tab, with passwords remembered in KWallet ([source](https://github.com/nhaas11/chameleon-xterm)) |
 
 More apps follow as they're ready.
 
