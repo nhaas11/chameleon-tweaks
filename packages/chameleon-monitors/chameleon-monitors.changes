@@ -1,0 +1,9 @@
+-------------------------------------------------------------------
+Fri Dec 11 07:30:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package of Chameleon Monitors 0.1
+  * "Always Open on …" and "Open on Any Monitor" in every window's
+    menu (Extensions): moves the window and saves a KDE window rule
+  * Rules follow the monitors when their priority order changes
+  * A window that lists the remembered apps: change the monitor
+    with a drop-down, or remove the choice

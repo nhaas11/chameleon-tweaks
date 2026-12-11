@@ -15,6 +15,7 @@ declare -A source_dir=(
     [chameleon-usb]="$projects/chameleon-usb"
     [chameleon-carry]="$projects/chameleon-carry"
     [chameleon-xterm]="$projects/chameleon-xterm"
+    [chameleon-monitors]="$projects/chameleon-monitors"
 )
 
 packages=("$@")
