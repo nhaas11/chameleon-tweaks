@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Fri Dec 11 18:00:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * Virtual desktops: "Always Open on Desktop 2" and "Open on Any
+    Desktop" in the window menu; an app can have a monitor and a
+    desktop (one window rule holds both)
+  * The window has a desktop drop-down next to the monitor one, and
+    "Any monitor" / "Any desktop" choices; a change there also moves
+    the app's open windows right away
+  * Choices made with 0.1 keep working
+
+-------------------------------------------------------------------
 Fri Dec 11 07:30:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon Monitors 0.1

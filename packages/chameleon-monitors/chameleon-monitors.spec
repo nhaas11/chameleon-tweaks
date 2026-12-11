@@ -6,9 +6,9 @@
 #
 
 Name:           chameleon-monitors
-Version:        0.1
+Version:        0.2
 Release:        0
-Summary:        Choose which monitor an app opens on, from its window menu
+Summary:        Choose which monitor and desktop an app opens on, from its window menu
 License:        MIT
 Group:          System/GUI/KDE
 URL:            https://github.com/nhaas11/%{name}
@@ -21,11 +21,11 @@ BuildArch:      noarch
 %description
 Part of Chameleon Tweaks: everyday system settings for openSUSE.
 
-Adds "Always Open on Left Monitor", "Always Open on Right Monitor" and
-"Open on Any Monitor" to every window's menu (right-click the title bar,
-Extensions). Choosing a monitor moves the window there and saves an ordinary
-KDE window rule, so the app opens on that monitor from then on. A small window
-lists the remembered apps.
+Adds "Always Open on Left Monitor", "Always Open on Right Monitor",
+"Always Open on Desktop 2" and "Open on Any Monitor/Desktop" to every window's
+menu (right-click the title bar, Extensions). Choosing one moves the window
+there and saves an ordinary KDE window rule, so the app opens there from then
+on. A small window lists the remembered apps.
 
 %prep
 %autosetup
