@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-monitors
-Version:        0.2
+Version:        0.3
 Release:        0
 Summary:        Choose which monitor and desktop an app opens on, from its window menu
 License:        MIT

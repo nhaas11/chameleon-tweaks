@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Fri Dec 11 20:01:45 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.3
+  * "Add an Open App…" in the window: pick from the open apps, for
+    full-screen games and other windows without a title bar
+  * Steam games are shown by their real names
+  * Fix: moving open windows right away sometimes did nothing
+    (KWin could reuse a running script's number)
+
+-------------------------------------------------------------------
 Fri Dec 11 18:00:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.2
