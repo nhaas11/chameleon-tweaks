@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Tue Dec 15 06:08:43 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.3
+  * Clicking a server that already has a tab shows that tab and puts the
+    keyboard in it (the terminal, or "connect again" if it closed)
+  * Press R in a closed tab to connect again
+
+-------------------------------------------------------------------
 Thu Dec 10 07:00:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.2
