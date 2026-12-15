@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.10
+Version:        0.11
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -16,6 +16,7 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.
 BuildRequires:  systemd-rpm-macros
 Requires:       polkit
 Requires:       python3-qt6
+Requires:       util-linux
 Requires:       zypper
 Requires(post): coreutils
 Suggests:       flatpak

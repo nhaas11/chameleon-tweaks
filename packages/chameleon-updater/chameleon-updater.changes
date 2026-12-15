@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec 15 05:53:59 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .11
+  * When an update stops at a dependency problem zypper can't solve on
+    its own, show zypper's solutions and let the user choose one, then run
+    the update again (in a pseudo-terminal, so zypper reads the answers)
+  * Unknown zypper questions are shown to the user; license texts appear
+    in full in the output panel
+- Require util-linux (script)
+
+-------------------------------------------------------------------
 Wed Dec  9 05:05:40 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .10
