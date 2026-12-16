@@ -1,0 +1,9 @@
+-------------------------------------------------------------------
+Wed Dec 16 00:51:26 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package, version 0.1
+  * Screen savers: Aurora, Drifting Clock, Photo Frame
+  * Idle watcher (started at login) that skips while the screen is kept
+    on (videos, games) or locked
+  * Settings window with live preview, full-screen preview and a warning
+    when Plasma locks the screen first
