@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-screen
-Version:        0.2
+Version:        0.3
 Release:        0
 Summary:        Screen savers for KDE Plasma
 License:        MIT
@@ -32,11 +32,12 @@ Requires:       qt6-declarative-imports
 Part of Chameleon Tweaks: everyday system settings for openSUSE.
 
 Screen savers for KDE Plasma 6: Aurora (drifting glows and ribbons of
-colour), Drifting Clock, Message (your own text on a colour you choose)
-and Photo Frame (a slideshow from a folder). After the minutes you choose
-without input, a screen saver fills every monitor; any key, click or mouse
-movement ends it. It doesn't start while something
-keeps the screen on, such as a video, and closes when the screen locks.
+colour), Gecko (a little gecko that comes out of the dark), Drifting
+Clock, Message (your own text on a colour you choose) and Photo Frame (a
+slideshow from a folder). After the minutes you choose without input, a
+screen saver fills every monitor; any key, click or mouse movement ends
+it. It doesn't start while something keeps the screen on, such as a
+video, and closes when the screen locks.
 
 %prep
 %autosetup
