@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Wed Dec 16 01:04:39 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * New screen saver: Message, your own text (default "Chameleon")
+    gliding across the screen, with background and text colours you
+    choose
+
+-------------------------------------------------------------------
 Wed Dec 16 00:51:26 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package, version 0.1
