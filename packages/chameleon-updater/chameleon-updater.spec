@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.11
+Version:        0.12
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -18,6 +18,8 @@ Requires:       polkit
 Requires:       python3-qt6
 Requires:       util-linux
 Requires:       zypper
+Recommends:     snapper
+Recommends:     btrfsprogs
 Requires(post): coreutils
 Suggests:       flatpak
 # Called geeko-tweaks-updater before the rename to Chameleon Tweaks
@@ -32,7 +34,10 @@ Part of Chameleon Tweaks: everyday system settings for openSUSE.
 A Qt 6 window for checking and installing updates on openSUSE Tumbleweed
 (zypper dup) and Leap (zypper update), with Flatpak updates, a system tray
 icon with update notifications, and a timer that refreshes the repositories
-every 6 hours. System changes go through the desktop password dialog (pkexec).
+every 6 hours. Before an update it checks that the update fits on the system
+drive, and its Disk Space & Snapshots window sets snapper's limits, lists and
+deletes snapshots and frees up space. System changes go through the desktop
+password dialog (pkexec).
 
 %prep
 %autosetup
@@ -42,7 +47,9 @@ every 6 hours. System changes go through the desktop password dialog (pkexec).
 
 %install
 install -Dm755 tumbleweed_updater.py %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed_updater.py
+install -Dm755 chameleon-updater-helper %{buildroot}%{_libexecdir}/tumbleweed-updater/chameleon-updater-helper
 install -Dm644 tumbleweed-updater.svg %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed-updater.svg
+install -Dm644 tech.gumshoe.chameleon-updater.policy %{buildroot}%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-updater.policy
 install -Dm644 CHANGELOG.txt %{buildroot}%{_libexecdir}/tumbleweed-updater/CHANGELOG.txt
 install -Dm644 tumbleweed-updater.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/tumbleweed-updater.svg
 install -Dm644 tumbleweed-updater.desktop %{buildroot}%{_datadir}/applications/tumbleweed-updater.desktop
@@ -122,6 +129,7 @@ fi
 %{_bindir}/tumbleweed-updater
 %{_libexecdir}/tumbleweed-updater/
 %{_datadir}/applications/tumbleweed-updater.desktop
+%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-updater.policy
 %{_datadir}/icons/hicolor/scalable/apps/tumbleweed-updater.svg
 %dir %{_datadir}/icons/hicolor
 %dir %{_datadir}/icons/hicolor/scalable
