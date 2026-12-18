@@ -1,0 +1,12 @@
+-------------------------------------------------------------------
+Fri Dec 18 07:07:16 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package, 0.1
+  * Search a sound library by metadata: library metadata CSVs, ID3,
+    RIFF INFO, bext, iXML, XMP, acid, UCS file names and folders
+  * SQLite full-text index, updated in the background (only new and
+    changed files are read again)
+  * Compact waveforms in each category's colour, play on select,
+    loop, drag out to other apps, collections sidebar, filters
+  * MPRIS: panel media controls and media keys
+

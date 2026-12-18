@@ -16,6 +16,7 @@ declare -A source_dir=(
     [chameleon-carry]="$projects/chameleon-carry"
     [chameleon-xterm]="$projects/chameleon-xterm"
     [chameleon-screen]="$projects/chameleon-screen"
+    [chameleon-sounds]="$projects/chameleon-sounds"
     [chameleon-monitors]="$projects/chameleon-monitors"
 )
 
