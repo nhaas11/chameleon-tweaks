@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Dec 18 03:51:45 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .13
+  * Find packages rpm lists twice after an interrupted update and, when
+    safe (no scripts, all files shared with the newer version), offer to
+    remove the old entry from the rpm database only (rpm -e --justdb)
+
+-------------------------------------------------------------------
 Fri Dec 18 03:40:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - BuildRequires polkit, which owns the polkit actions directory (the
