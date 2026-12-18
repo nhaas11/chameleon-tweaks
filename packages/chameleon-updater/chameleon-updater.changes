@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Fri Dec 18 03:40:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- BuildRequires polkit, which owns the polkit actions directory (the
+  Leap 16.0 build failed with "directories not owned by a package")
+
+-------------------------------------------------------------------
 Fri Dec 18 03:16:08 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .12

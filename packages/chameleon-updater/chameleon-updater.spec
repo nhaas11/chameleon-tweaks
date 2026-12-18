@@ -14,6 +14,8 @@ Group:          System/Management
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  systemd-rpm-macros
+# owns %{_datadir}/polkit-1/actions (Leap 16.0's build root lacks it otherwise)
+BuildRequires:  polkit
 Requires:       polkit
 Requires:       python3-qt6
 Requires:       util-linux
