@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:07:38 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.1.1
+  * The app is now called Chameleon USB Formatter (the package and
+    command stay chameleon-usb)
+
+-------------------------------------------------------------------
 Wed Dec  9 04:46:44 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon USB 0.1
