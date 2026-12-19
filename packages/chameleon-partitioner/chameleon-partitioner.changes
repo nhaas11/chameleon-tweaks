@@ -1,0 +1,14 @@
+-------------------------------------------------------------------
+Sat Dec 19 02:15:39 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Initial package, 0.1
+  * See local disks with libstorage-ng: partitions, LUKS, LVM, RAID,
+    Btrfs subvolumes and snapshots; internal and USB drives coloured
+    apart
+  * Drive health from smartmontools, with serial number and firmware;
+    drives with problems get a red dot
+  * Plan, undo and apply: create, format (optionally LUKS2), delete
+    partitions, partition tables, mount points, unmount
+  * RAID 0/1/5/6/10 and LVM volume groups and volumes
+  * RAID drives: add (hot spare or rebuild), replace a working drive
+    while the array stays protected (mdadm --replace), remove

@@ -18,6 +18,7 @@ declare -A source_dir=(
     [chameleon-screen]="$projects/chameleon-screen"
     [chameleon-sounds]="$projects/chameleon-sounds"
     [chameleon-monitors]="$projects/chameleon-monitors"
+    [chameleon-partitioner]="$projects/chameleon-partitioner"
 )
 
 packages=("$@")

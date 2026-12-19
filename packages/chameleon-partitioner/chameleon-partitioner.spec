@@ -1,0 +1,70 @@
+#
+# spec file for package chameleon-partitioner
+#
+# Copyright (c) 2026 Gumshoe.Tech
+# Released under the GNU General Public License, version 2 only.
+#
+
+Name:           chameleon-partitioner
+Version:        0.1
+Release:        0
+Summary:        Partition and format disks, build RAID arrays and LVM
+License:        GPL-2.0-only
+Group:          System/Filesystems
+URL:            https://github.com/nhaas11/%{name}
+Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  polkit
+Requires:       libstorage-ng-python3
+Requires:       polkit
+Requires:       python3-qt6
+Recommends:     btrfsprogs
+Recommends:     cryptsetup
+Recommends:     dosfstools
+Recommends:     e2fsprogs
+Recommends:     exfatprogs
+Recommends:     lvm2
+Recommends:     mdadm
+Recommends:     ntfsprogs
+Recommends:     smartmontools
+Recommends:     xfsprogs
+BuildArch:      noarch
+
+%description
+Part of Chameleon Tweaks: everyday system settings for openSUSE.
+
+A window for the computer's own disks, built on libstorage-ng, the storage
+library of YaST's Partitioner. It shows partitions, encryption, LVM, RAID,
+Btrfs subvolumes and snapshots, and each drive's health. It creates,
+formats (optionally with LUKS2 encryption) and deletes partitions, sets
+mount points, builds RAID arrays and LVM volumes, and adds, replaces or
+removes RAID drives. Every change is planned first and written only when
+you apply it; anything in use is protected.
+
+%prep
+%autosetup
+
+%build
+# Nothing to build: Python scripts.
+
+%install
+install -Dm644 chameleon_partitioner.py %{buildroot}%{_datadir}/%{name}/chameleon_partitioner.py
+install -Dm755 chameleon-partitioner-helper %{buildroot}%{_libexecdir}/%{name}/chameleon-partitioner-helper
+install -Dm755 chameleon-partitioner %{buildroot}%{_bindir}/chameleon-partitioner
+install -Dm644 chameleon-partitioner.desktop %{buildroot}%{_datadir}/applications/chameleon-partitioner.desktop
+install -Dm644 chameleon-partitioner.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/chameleon-partitioner.svg
+install -Dm644 tech.gumshoe.chameleon-partitioner.policy %{buildroot}%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-partitioner.policy
+
+%files
+%license LICENSE
+%doc README.md
+%{_bindir}/chameleon-partitioner
+%{_datadir}/%{name}/
+%{_libexecdir}/%{name}/
+%{_datadir}/applications/chameleon-partitioner.desktop
+%{_datadir}/icons/hicolor/scalable/apps/chameleon-partitioner.svg
+%dir %{_datadir}/icons/hicolor
+%dir %{_datadir}/icons/hicolor/scalable
+%dir %{_datadir}/icons/hicolor/scalable/apps
+%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-partitioner.policy
+
+%changelog
