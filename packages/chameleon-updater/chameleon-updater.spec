@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.91
+Version:        0.92
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -18,6 +18,11 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  polkit
 Requires:       polkit
 Requires:       python3-qt6
+# The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 Requires:       util-linux
 Requires:       zypper
 # reads signing keys before they are imported
@@ -51,6 +56,7 @@ password dialog (pkexec).
 
 %install
 install -Dm755 tumbleweed_updater.py %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed_updater.py
+install -Dm644 qml/Main.qml %{buildroot}%{_libexecdir}/tumbleweed-updater/qml/Main.qml
 install -Dm755 chameleon-updater-helper %{buildroot}%{_libexecdir}/tumbleweed-updater/chameleon-updater-helper
 install -Dm644 tumbleweed-updater.svg %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed-updater.svg
 install -Dm644 tech.gumshoe.chameleon-updater.policy %{buildroot}%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-updater.policy

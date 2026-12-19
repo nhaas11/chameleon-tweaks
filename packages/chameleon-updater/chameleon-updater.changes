@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 17:28:05 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .92
+  * The window is rebuilt with Kirigami and Kirigami Addons, in the
+    style of the other Chameleon Tweaks apps; it follows the Plasma
+    colour scheme
+  * Preferences and Disk Space & Snapshots open as pages, questions
+    as dialogs in the window; repositories and keys as lists
+  * New tests
+
+-------------------------------------------------------------------
 Sat Dec 19 17:13:09 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .91
