@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-monitors
-Version:        0.3
+Version:        0.4
 Release:        0
 Summary:        Choose which monitor and desktop an app opens on, from its window menu
 License:        MIT
@@ -16,6 +16,11 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.
 Requires:       kf6-kconfig
 Requires:       kwin6
 Requires:       python3-qt6
+# The window: Kirigami, Kirigami Addons (FormCard) and Plasma's controls style
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 BuildArch:      noarch
 
 %description
@@ -35,6 +40,7 @@ on. A small window lists the remembered apps.
 
 %install
 install -Dm755 chameleon_monitors.py %{buildroot}%{_libexecdir}/%{name}/chameleon_monitors.py
+install -Dm644 qml/Main.qml %{buildroot}%{_libexecdir}/%{name}/qml/Main.qml
 install -Dm644 kwin/metadata.json %{buildroot}%{_datadir}/kwin/scripts/%{name}/metadata.json
 install -Dm644 kwin/contents/code/main.js %{buildroot}%{_datadir}/kwin/scripts/%{name}/contents/code/main.js
 install -Dm644 tech.gumshoe.ChameleonMonitors.service %{buildroot}%{_datadir}/dbus-1/services/tech.gumshoe.ChameleonMonitors.service

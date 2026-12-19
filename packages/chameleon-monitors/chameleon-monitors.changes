@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:27:51 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.4
+  * New window built with Kirigami and Kirigami Addons (FormCard), like
+    the other Chameleon apps: each remembered app in its own rounded
+    card with Monitor and Desktop menus; Add an Open App and Window Rules
+    in the header; messages as banners in the window
+  * Requires kf6-kirigami-imports, kirigami-addons6, kf6-qqc2-desktop-style
+    and qt6-declarative-imports
+
+-------------------------------------------------------------------
 Fri Dec 11 20:01:45 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.3
