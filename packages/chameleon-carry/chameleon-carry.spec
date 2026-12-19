@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-carry
-Version:        0.2
+Version:        0.3
 Release:        0
 Summary:        Back up your Plasma desktop and bring it to another PC
 License:        MIT
@@ -15,6 +15,11 @@ URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Requires:       python3
 Requires:       python3-qt6
+# The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 Recommends:     dbus-1-tools
 Recommends:     kde-cli-tools6
 Recommends:     konsole
@@ -38,6 +43,7 @@ recent-files history or monitor layouts.
 
 %install
 install -Dm755 chameleon_carry.py %{buildroot}%{_libexecdir}/%{name}/chameleon_carry.py
+install -Dm644 qml/Main.qml %{buildroot}%{_libexecdir}/%{name}/qml/Main.qml
 install -Dm644 chameleon-carry.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/chameleon-carry.svg
 install -Dm644 chameleon-carry.desktop %{buildroot}%{_datadir}/applications/chameleon-carry.desktop
 mkdir -p %{buildroot}%{_bindir}

@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:46:27 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.3
+  * The window is rebuilt with Kirigami and Kirigami Addons, in the
+    style of the other Chameleon Tweaks apps
+  * The log follows XDG_STATE_HOME for backups too
+
+-------------------------------------------------------------------
 Thu Dec 10 04:28:49 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.2
