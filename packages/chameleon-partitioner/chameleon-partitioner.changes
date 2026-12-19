@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 02:22:16 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.1.1
+  * Deleting a volume group no longer blocks deleting the disk,
+    partition or RAID array it was on (a planned unmount was not
+    recognised once the volume was deleted in the plan)
+
+-------------------------------------------------------------------
 Sat Dec 19 02:15:39 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package, 0.1

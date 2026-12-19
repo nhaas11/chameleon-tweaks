@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-partitioner
-Version:        0.1
+Version:        0.1.1
 Release:        0
 Summary:        Partition and format disks, build RAID arrays and LVM
 License:        GPL-2.0-only
