@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:18:27 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * New window built with Kirigami and Kirigami Addons (FormCard): drives
+    shown with icon, size, contents and how full they are; format choices
+    in a form card; results and errors as banners in the window; a
+    placeholder when no drive is plugged in
+  * Requires kf6-kirigami-imports, kirigami-addons6, kf6-qqc2-desktop-style
+    and qt6-declarative-imports
+
+-------------------------------------------------------------------
 Sat Dec 19 16:07:38 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.1.1

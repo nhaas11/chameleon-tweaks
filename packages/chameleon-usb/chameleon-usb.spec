@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-usb
-Version:        0.1.1
+Version:        0.2
 Release:        0
 Summary:        Format USB drives and memory cards
 License:        MIT
@@ -16,6 +16,11 @@ Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.
 Requires:       dosfstools
 Requires:       e2fsprogs
 Requires:       exfatprogs
+# The window: Kirigami, Kirigami Addons (FormCard) and Plasma's controls style
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 Requires:       python3-gobject
 Requires:       python3-qt6
 Requires:       typelib(Gio) = 2.0
@@ -39,6 +44,7 @@ erase a drive completely and eject it.
 
 %install
 install -Dm755 chameleon_usb.py %{buildroot}%{_libexecdir}/%{name}/chameleon_usb.py
+install -Dm644 qml/Main.qml %{buildroot}%{_libexecdir}/%{name}/qml/Main.qml
 install -Dm644 chameleon-usb.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/chameleon-usb.svg
 install -Dm644 chameleon-usb.desktop %{buildroot}%{_datadir}/applications/chameleon-usb.desktop
 mkdir -p %{buildroot}%{_bindir}
