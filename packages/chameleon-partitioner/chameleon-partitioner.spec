@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-partitioner
-Version:        0.1.1
+Version:        0.2
 Release:        0
 Summary:        Partition and format disks, build RAID arrays and LVM
 License:        GPL-2.0-only
@@ -14,9 +14,12 @@ Group:          System/Filesystems
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  polkit
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
 Requires:       libstorage-ng-python3
 Requires:       polkit
 Requires:       python3-qt6
+Requires:       qt6-declarative-imports
 Recommends:     btrfsprogs
 Recommends:     cryptsetup
 Recommends:     dosfstools
@@ -48,6 +51,7 @@ you apply it; anything in use is protected.
 
 %install
 install -Dm644 chameleon_partitioner.py %{buildroot}%{_datadir}/%{name}/chameleon_partitioner.py
+install -Dm644 qml/Main.qml %{buildroot}%{_datadir}/%{name}/qml/Main.qml
 install -Dm755 chameleon-partitioner-helper %{buildroot}%{_libexecdir}/%{name}/chameleon-partitioner-helper
 install -Dm755 chameleon-partitioner %{buildroot}%{_bindir}/chameleon-partitioner
 install -Dm644 chameleon-partitioner.desktop %{buildroot}%{_datadir}/applications/chameleon-partitioner.desktop

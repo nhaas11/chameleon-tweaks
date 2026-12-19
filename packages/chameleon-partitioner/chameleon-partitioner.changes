@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Sat Dec 19 15:30:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2
+  * New window built with Kirigami, in the style of the other
+    Chameleon apps: drives on the left, the selected drive in
+    rounded cards, Rescan, New, Undo, Discard All and Apply Changes
+    in the toolbar, planned changes listed at the bottom
+  * Buttons that can't be used say why on hover
+  * All dialogs are Kirigami dialogs; field problems show inside
+    the dialog
+  * A mistake in the program shows a message instead of closing
+    the window
+  * Requires Kirigami (kf6-kirigami-imports, kf6-qqc2-desktop-style,
+    qt6-declarative-imports)
+
+-------------------------------------------------------------------
 Sat Dec 19 02:22:16 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.1.1
