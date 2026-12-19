@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:37:26 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.4.0
+  * The window is rebuilt with Kirigami and Kirigami Addons, in the
+    style of the other Chameleon Tweaks apps
+  * It refreshes when it comes back to the front
+
+-------------------------------------------------------------------
 Wed Dec  9 04:14:37 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package of Chameleon Resolve Helper 0.3.0

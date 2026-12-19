@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-resolve-helper
-Version:        0.3.0
+Version:        0.4.0
 Release:        0
 Summary:        Install and manage DaVinci Resolve on openSUSE
 License:        MIT
@@ -16,6 +16,11 @@ Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 Requires:       pciutils
 Requires:       python3
 Requires:       python3-qt6
+# The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 Requires:       sudo
 Requires:       zypper
 # The helper's steps run in a terminal window (sudo password, typed confirmations)
@@ -45,6 +50,7 @@ tar xf %{SOURCE0} --strip-components=1
 %install
 d=%{buildroot}%{_libexecdir}/%{name}
 install -Dm755 resolve_helper_gui.py $d/resolve_helper_gui.py
+install -Dm644 qml/Main.qml $d/qml/Main.qml
 install -Dm755 resolve_installer.py $d/resolve_installer.py
 install -Dm755 install-resolve.sh $d/install-resolve.sh
 install -Dm644 chameleon-resolve-helper.svg $d/chameleon-resolve-helper.svg
