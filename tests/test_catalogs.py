@@ -183,5 +183,15 @@ class RepositoryTests(unittest.TestCase):
             self.assertEqual("MATCH" in result.stdout, ok, result.stderr)
 
 
+class WindowTests(unittest.TestCase):
+    def test_qml_file_is_shipped(self):
+        self.assertTrue(ct.qml_file().is_file())
+
+    def test_app_row_before_install(self):
+        row = ct.app_row({"package": "chameleon-carry", "summary": "Back up", "installed": False, "available": True})
+        self.assertEqual((row["name"], row["state"], row["canOpen"]), ("Chameleon Carry", "Not installed", False))
+        self.assertEqual(row["icon"], "applications-system")
+
+
 if __name__ == "__main__":
     unittest.main()

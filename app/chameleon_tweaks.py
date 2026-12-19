@@ -19,15 +19,13 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from PyQt6.QtCore import QProcess, Qt, QTimer
-from PyQt6.QtGui import QFont, QIcon
-from PyQt6.QtWidgets import (
-    QApplication, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QPlainTextEdit, QPushButton,
-    QScrollArea, QSizePolicy, QVBoxLayout, QWidget,
-)
+from PyQt6.QtCore import QObject, QProcess, QTimer, QUrl, pyqtProperty, pyqtSignal, pyqtSlot
+from PyQt6.QtGui import QIcon
+from PyQt6.QtQml import QQmlApplicationEngine
+from PyQt6.QtWidgets import QApplication
 
 APP_NAME = "Chameleon Tweaks"
-VERSION = "0.3"
+VERSION = "0.4"
 INTRO = ("Everyday system settings for openSUSE: items I created for myself to make KDE and Tumbleweed more "
          "productive. I thought I would share them with everyone. I hope they can help you.")
 INTRO_CATALOGS_ONLY = "Apps made available for this computer. Install, open or remove them here."
@@ -393,192 +391,114 @@ def display_name(package: str) -> str:
 
 
 # ----- the window -----
-def bold_label(text: str, scale: float) -> QLabel:
-    label = QLabel(text)
-    font = label.font()
-    font.setPointSizeF(font.pointSizeF() * scale)
-    font.setBold(True)
-    label.setFont(font)
-    return label
+def app_row(app: dict) -> dict:
+    """What the window shows for one app: its menu entry's name, comment and icon once it's installed."""
+    path = desktop_file(app["package"]) if app["installed"] else None
+    entry = desktop_entry(path) if path else {}
+    icon = next((n for n in (entry.get("Icon"), app.get("icon")) if n), "applications-system")
+    state = ("Installed" if app["installed"] else
+             "Not installed" if app.get("available", True) else "Not in the repositories")
+    return {
+        "package": app["package"],
+        "name": app.get("name") or entry.get("Name") or display_name(app["package"]),
+        "summary": app.get("description") or entry.get("Comment") or app["summary"] or app["package"],
+        "icon": icon, "state": state, "installed": app["installed"],
+        "available": app.get("available", True), "canOpen": bool(entry.get("Exec")),
+    }
 
 
-def faint_label(text: str) -> QLabel:
-    label = QLabel(text)
-    label.setWordWrap(True)
-    label.setStyleSheet("color: palette(placeholder-text);")
-    return label
+def open_command(package: str) -> list[str]:
+    """The command an installed app's menu entry starts (field codes such as %U left out)."""
+    path = desktop_file(package)
+    command = re.sub(r"%[a-zA-Z]", "", desktop_entry(path).get("Exec", "") if path else "").strip()
+    try:
+        return shlex.split(command)
+    except ValueError:
+        return []
 
 
-class AppCard(QFrame):
-    def __init__(self, window: "TweaksWindow", app: dict) -> None:
-        super().__init__()
-        self.window, self.app = window, app
-        self.setFrameShape(QFrame.Shape.StyledPanel)
-        self.setObjectName("card")
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 12, 16, 12)
+class Backend(QObject):
+    """What the QML window (qml/Main.qml, Kirigami and Kirigami Addons) shows and does."""
 
-        entry = desktop_entry(path) if app["installed"] and (path := desktop_file(app["package"])) else {}
-        self.desktop = path if entry else None
-        icon = QIcon()
-        for name in (entry.get("Icon"), app.get("icon"), "applications-system"):
-            if name and not (icon := QIcon.fromTheme(name)).isNull():
-                break
-        icon_label = QLabel()
-        icon_label.setPixmap(icon.pixmap(40, 40))
-        icon_label.setFixedWidth(48)
-        layout.addWidget(icon_label, 0, Qt.AlignmentFlag.AlignTop)
+    changed = pyqtSignal()
+    busyChanged = pyqtSignal()
+    outputChanged = pyqtSignal()
+    # text, kind (positive, error, information)
+    message = pyqtSignal(str, str)
 
-        text = QVBoxLayout()
-        title = bold_label(app.get("name") or entry.get("Name") or display_name(app["package"]), 1.15)
-        text.addWidget(title)
-        summary = QLabel(app.get("description") or entry.get("Comment") or app["summary"] or app["package"])
-        summary.setWordWrap(True)
-        text.addWidget(summary)
-        state = ("Installed" if app["installed"] else
-                 "Not installed" if app.get("available", True) else "Not in the repositories")
-        status = QLabel(f"{state}  ·  {app['package']}")
-        status.setStyleSheet("color: palette(placeholder-text);")
-        text.addWidget(status)
-        layout.addLayout(text, 1)
-
-        buttons = QVBoxLayout()
-        if app["installed"]:
-            if self.desktop:
-                open_button = QPushButton("Open")
-                open_button.clicked.connect(self.open_app)
-                buttons.addWidget(open_button)
-            remove = QPushButton("Remove")
-            remove.clicked.connect(lambda: window.change_package("remove", app["package"], title.text()))
-            buttons.addWidget(remove)
-        elif app.get("available", True):
-            install = QPushButton("Install")
-            install.setDefault(True)
-            install.clicked.connect(lambda: window.change_package("install", app["package"], title.text()))
-            buttons.addWidget(install)
-        buttons.addStretch(1)
-        layout.addLayout(buttons)
-
-    def open_app(self) -> None:
-        entry = desktop_entry(self.desktop)
-        command = re.sub(r"%[a-zA-Z]", "", entry.get("Exec", "")).strip()
-        try:
-            argv = shlex.split(command)
-        except ValueError:
-            argv = []
-        if not argv or not QProcess.startDetached(argv[0], argv[1:]):
-            QMessageBox.warning(self, APP_NAME, f"Couldn't start {entry.get('Name', self.app['package'])}.")
-
-
-class CatalogBox(QFrame):
-    """One catalog: its apps in a bordered box that scrolls when the list is longer than the space."""
-
-    def __init__(self, window: "TweaksWindow", catalog: Catalog, title: str, apps: list[dict],
-                 notice: str = "", can_add: bool = False) -> None:
-        super().__init__()
-        self.setObjectName("AppsBox")
-        # An explicit border: the theme's own frame is too faint to see
-        self.setStyleSheet("#AppsBox { border: 2px solid palette(mid); border-radius: 10px; }")
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 10, 4, 10)
-        layout.setSpacing(8)
-        layout.addWidget(bold_label(title, 1.15))
-        if catalog.description:
-            layout.addWidget(faint_label(catalog.description))
-        if notice:
-            label = QLabel(notice)
-            label.setWordWrap(True)
-            layout.addWidget(label)
-        if can_add:
-            add = QPushButton("Add the Chameleon Tweaks Repository" if catalog.builtin
-                              else f"Add the {catalog.name} Repository")
-            add.setEnabled(not window.busy())
-            add.clicked.connect(lambda: window.add_repository(catalog))
-            layout.addWidget(add, 0, Qt.AlignmentFlag.AlignLeft)
-        if apps:
-            scroll = QScrollArea()
-            scroll.setWidgetResizable(True)
-            scroll.setFrameShape(QFrame.Shape.NoFrame)
-            scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-            # The boxes share the window by their stretch, not by how long their lists are; at least one card shows
-            scroll.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Ignored)
-            scroll.setMinimumHeight(110)
-            holder = QWidget()
-            column = QVBoxLayout(holder)
-            column.setContentsMargins(0, 0, 8, 0)      # room between the cards and the scroll bar
-            column.setSpacing(10)
-            for app in apps:
-                column.addWidget(AppCard(window, app))
-            column.addStretch(1)
-            scroll.setWidget(holder)
-            layout.addWidget(scroll, 1)
-        else:
-            layout.addStretch(1)
-
-
-class TweaksWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle(APP_NAME)
-        self.resize(720, 640)
         self.process: QProcess | None = None
         self.info = os_release()
         self.folder = repo_folder(self.info)
-        self.refresh_targets: list[str] | None = None    # aliases to refresh; [] means all repositories
         self.hidden = load_hidden()
-        # Settings: which lists to show; filled in by load(), since catalogs can come and go
-        self.settings_menu = self.menuBar().addMenu("&Settings")
+        self.refresh_targets: list[str] | None = None    # aliases to refresh; [] means all repositories
+        self._catalogs: list[Catalog] = []
+        self._rows: list[dict] = []
+        self._lists: list[dict] = []
+        self._notices: list[str] = []
+        self._intro = INTRO
+        self._summary = ""
+        self._status = ""
+        self._output = ""
 
-        central = QWidget()
-        self.setCentralWidget(central)
-        self.outer = QVBoxLayout(central)
-        self.outer.setContentsMargins(20, 18, 20, 18)
-        self.outer.setSpacing(12)
+    # ----- properties -----
+    @pyqtProperty("QVariantList", notify=changed)
+    def catalogs(self) -> list:
+        return self._rows
 
-        head = QHBoxLayout()
-        titles = QVBoxLayout()
-        titles.addWidget(bold_label(APP_NAME, 1.8))
-        self.intro = faint_label(INTRO)
-        titles.addWidget(self.intro)
-        head.addLayout(titles, 1)
-        self.refresh_button = QPushButton("Check for New Apps")
-        self.refresh_button.setToolTip("Download the current list of apps (asks for your password)")
-        self.refresh_button.clicked.connect(self.refresh_repository)
-        head.addWidget(self.refresh_button, 0, Qt.AlignmentFlag.AlignTop)
-        self.outer.addLayout(head)
+    @pyqtProperty("QVariantList", notify=changed)
+    def lists(self) -> list:
+        return self._lists
 
-        self.notice = QLabel()
-        self.notice.setWordWrap(True)
-        self.notice.setVisible(False)
-        self.outer.addWidget(self.notice)
-        self.boxes = QWidget()
-        self.outer.addWidget(self.boxes, 1)
+    @pyqtProperty("QVariantList", notify=changed)
+    def notices(self) -> list:
+        return self._notices
 
-        self.status = faint_label("")
-        self.outer.addWidget(self.status)
-        self.output = QPlainTextEdit()
-        self.output.setReadOnly(True)
-        self.output.setFont(QFont("monospace"))
-        self.output.setMaximumHeight(160)
-        self.output.setVisible(False)
-        self.outer.addWidget(self.output)
+    @pyqtProperty(str, notify=changed)
+    def intro(self) -> str:
+        return self._intro
 
-        footer = QLabel(f"{APP_NAME} {VERSION} · a community project, not an official openSUSE product")
-        footer.setStyleSheet("color: palette(placeholder-text); font-size: small;")
-        self.outer.addWidget(footer)
+    @pyqtProperty(str, notify=changed)
+    def summary(self) -> str:
+        return self._summary
 
-        QTimer.singleShot(0, self.load)
+    @pyqtProperty(bool, notify=changed)
+    def canRefresh(self) -> bool:
+        return self.refresh_targets is not None
+
+    @pyqtProperty(bool, notify=busyChanged)
+    def busy(self) -> bool:
+        return self.process is not None and self.process.state() != QProcess.ProcessState.NotRunning
+
+    @pyqtProperty(str, notify=busyChanged)
+    def status(self) -> str:
+        return self._status
+
+    @pyqtProperty(str, notify=outputChanged)
+    def output(self) -> str:
+        return self._output
+
+    @pyqtProperty(str, constant=True)
+    def appName(self) -> str:
+        return APP_NAME
+
+    @pyqtProperty(str, constant=True)
+    def version(self) -> str:
+        return VERSION
 
     # ----- the lists -----
-    def load(self) -> None:
+    @pyqtSlot()
+    def reload(self) -> None:
         all_catalogs, problems = load_catalogs()
-        self.fill_settings_menu(all_catalogs)
+        self._lists = [{"id": c.id, "name": c.name, "source": c.source, "shown": c.id not in self.hidden,
+                        "adminHidden": c.admin_hidden} for c in all_catalogs]
         catalogs = visible_catalogs(all_catalogs, self.hidden)
         builtin_only = len(catalogs) == 1 and catalogs[0].builtin
-        self.intro.setText(INTRO if any(c.builtin for c in catalogs) or not catalogs else INTRO_CATALOGS_ONLY)
+        self._intro = INTRO if any(c.builtin for c in catalogs) or not catalogs else INTRO_CATALOGS_ONLY
         notices = list(problems)
         if not catalogs and all_catalogs:
-            notices.append("All app lists are hidden. Show them again in the Settings menu.")
+            notices.append("All app lists are hidden. Show them again with Lists in the toolbar.")
         repos = system_repos()
         if read_only_system(self.info):
             notices.insert(0, "This computer has a read-only system (MicroOS, Aeon, Kalpa): install software "
@@ -587,16 +507,8 @@ class TweaksWindow(QMainWindow):
         elif repos is None:
             notices.insert(0, "Couldn't read this computer's repositories with zypper.")
             catalogs = []
-
-        boxes = QWidget()
-        column = QVBoxLayout(boxes)
-        column.setContentsMargins(0, 0, 0, 0)
-        column.setSpacing(12)
-        targets: set[str] = set()
-        all_repos = False
-        total = installed = 0
+        rows, targets, all_repos, total, installed = [], set(), False, 0, 0
         for catalog in catalogs:
-            title = "Apps" if builtin_only else catalog.name
             notice, can_add, apps = "", False, []
             alias = find_alias(catalog, repos, self.folder) if catalog.alias else None
             if catalog.alias and alias is None:
@@ -621,71 +533,54 @@ class TweaksWindow(QMainWindow):
                 apps = listed or []
             total += sum(a.get("available", True) for a in apps)
             installed += sum(a["installed"] for a in apps)
-            box = CatalogBox(self, catalog, title, apps, notice, can_add)
-            column.addWidget(box, min(len(apps), 4))   # longer lists get more of the window; empty ones none
-        if not catalogs:
-            column.addStretch(1)
-
-        self.outer.replaceWidget(self.boxes, boxes)
-        self.boxes.deleteLater()
-        self.boxes = boxes
-        self.notice.setText("\n".join(notices))
-        self.notice.setVisible(bool(notices))
+            rows.append({"id": catalog.id, "title": "Apps" if builtin_only else catalog.name,
+                         "description": catalog.description, "notice": notice, "canAdd": can_add,
+                         "addText": "Add the Chameleon Tweaks Repository" if catalog.builtin
+                         else f"Add the {catalog.name} Repository",
+                         "apps": [app_row(a) for a in apps]})
+        self._catalogs = catalogs
+        self._rows, self._notices = rows, notices
         self.refresh_targets = [] if all_repos else sorted(targets) if targets else None
-        self.refresh_button.setEnabled(self.refresh_targets is not None and not self.busy())
-        if total:
-            self.status.setText(f"{total} app{'s' if total != 1 else ''} available, {installed} installed.")
-        else:
-            self.status.setText("")
+        self._summary = f"{total} app{'s' if total != 1 else ''} available, {installed} installed." if total else ""
+        self.changed.emit()
 
-    def fill_settings_menu(self, catalogs: list[Catalog]) -> None:
-        self.settings_menu.clear()
-        self.settings_menu.setEnabled(not self.busy())
-        heading = self.settings_menu.addAction("Show These Lists")
-        heading.setEnabled(False)
-        for catalog in catalogs:
-            if catalog.admin_hidden:
-                action = self.settings_menu.addAction(f"{catalog.name} (hidden by your administrator)")
-                action.setCheckable(True)
-                action.setChecked(False)
-                action.setEnabled(False)
-                continue
-            action = self.settings_menu.addAction(catalog.name)
-            action.setCheckable(True)
-            action.setChecked(catalog.id not in self.hidden)
-            action.setToolTip(catalog.source)
-            action.toggled.connect(lambda shown, ident=catalog.id: self.show_list(ident, shown))
-
-    def show_list(self, ident: str, shown: bool) -> None:
+    @pyqtSlot(str, bool)
+    def showList(self, ident: str, shown: bool) -> None:
         self.hidden.discard(ident) if shown else self.hidden.add(ident)
         if not save_hidden(self.hidden):
-            QMessageBox.warning(self, APP_NAME, f"Couldn't save the setting in {settings_file()}.")
-        QTimer.singleShot(0, self.load)        # not while the menu that sent this is being rebuilt
+            self.message.emit(f"Couldn't save the setting in {settings_file()}.", "error")
+        QTimer.singleShot(0, self.reload)      # not while the menu that sent this is closing
+
+    @pyqtSlot(str)
+    def openApp(self, package: str) -> None:
+        argv = open_command(package)
+        if not argv or not QProcess.startDetached(argv[0], argv[1:]):
+            self.message.emit(f"Couldn't start {package}.", "error")
 
     # ----- system changes -----
-    def busy(self) -> bool:
-        return self.process is not None and self.process.state() != QProcess.ProcessState.NotRunning
-
-    def change_package(self, action: str, package: str, name: str) -> None:
-        if self.busy():
-            QMessageBox.information(self, APP_NAME, "Wait until the running operation has finished.")
+    @pyqtSlot(str, str)
+    def changePackage(self, action: str, package: str) -> None:
+        if action not in ("install", "remove") or not NAME_RE.match(package) or self.busy:
             return
-        verb = "Install" if action == "install" else "Remove"
-        answer = QMessageBox.question(self, f"{verb} {name}",
-                                      f"{verb} {name} ({package})?\n\nThis runs:\nsudo zypper {action} {package}")
-        if answer != QMessageBox.StandardButton.Yes:
-            return
+        name = next((a["name"] for c in self._rows for a in c["apps"] if a["package"] == package), package)
         self.run_root([ZYPPER, "--non-interactive", action, package],
                       f"{'Installing' if action == 'install' else 'Removing'} {name}…")
 
-    def refresh_repository(self) -> None:
-        if self.refresh_targets is not None and not self.busy():
+    @pyqtSlot()
+    def refresh(self) -> None:
+        if self.refresh_targets is not None and not self.busy:
             self.run_root([ZYPPER, "--non-interactive", "refresh", *self.refresh_targets], "Checking for new apps…")
 
-    def add_repository(self, catalog: Catalog) -> None:
-        url = expand(catalog.url, self.folder)
-        if not url or self.busy():
-            return
+    def _catalog(self, ident: str) -> Catalog | None:
+        return next((c for c in self._catalogs if c.id == ident), None)
+
+    @pyqtSlot(str, result=str)
+    def addRepositoryText(self, ident: str) -> str:
+        """What the confirmation says before a catalog's repository is added."""
+        catalog = self._catalog(ident)
+        url = expand(catalog.url, self.folder) if catalog else None
+        if not url:
+            return ""
         if catalog.builtin:
             trust = ("Its packages are built and signed by the openSUSE Build Service (project home:nhaas1234). "
                      "The repository's signing key is trusted when it's added.")
@@ -693,63 +588,69 @@ class TweaksWindow(QMainWindow):
             trust = f"The repository's signing key is checked against the catalog's fingerprint:\n{catalog.fingerprint}"
         else:
             trust = "The catalog gives no key fingerprint: the repository's signing key is trusted when it's added."
-        answer = QMessageBox.question(
-            self, "Add the repository",
-            f"Add the {catalog.repo_name.replace('$folder', self.folder or '')} repository?\n\n{url}\n\n{trust}"
-            + ("" if catalog.builtin else f"\n\nFrom the catalog {catalog.source}"))
-        if answer != QMessageBox.StandardButton.Yes:
+        return (f"Add the {catalog.repo_name.replace('$folder', self.folder or '')} repository?\n\n{url}\n\n{trust}"
+                + ("" if catalog.builtin else f"\n\nFrom the catalog {catalog.source}"))
+
+    @pyqtSlot(str)
+    def addRepository(self, ident: str) -> None:
+        catalog = self._catalog(ident)
+        if catalog is None or not expand(catalog.url, self.folder) or self.busy:
             return
         # One password prompt: add the repository, then download its list
         self.run_root(["/bin/sh", "-c", add_repo_script(catalog, self.folder)], f"Adding {catalog.name}…")
 
-    def run_root(self, command: list[str], message: str) -> None:
+    def run_root(self, command: list[str], text: str) -> None:
         if not Path("/usr/bin/pkexec").exists():
-            QMessageBox.critical(self, APP_NAME, "pkexec is required for the password dialog.")
+            self.message.emit("pkexec is required for the password dialog.", "error")
             return
-        self.output.clear()
-        self.output.setVisible(True)
-        self.status.setText(message)
-        self.refresh_button.setEnabled(False)
-        self.settings_menu.setEnabled(False)
-        self.boxes.setEnabled(False)
+        self._output, self._status = "", text
+        self.outputChanged.emit()
         self.process = QProcess(self)
         self.process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
-        self.process.readyReadStandardOutput.connect(self.read_output)
-        self.process.finished.connect(self.finished)
+        self.process.readyReadStandardOutput.connect(self._read_output)
+        self.process.finished.connect(self._finished)
         self.process.start("/usr/bin/pkexec", command)
+        self.busyChanged.emit()
 
-    def read_output(self) -> None:
-        text = bytes(self.process.readAllStandardOutput()).decode(errors="replace")
-        self.output.appendPlainText(text.rstrip("\n"))
+    def _read_output(self) -> None:
+        self._output += bytes(self.process.readAllStandardOutput()).decode(errors="replace")
+        self.outputChanged.emit()
 
-    def finished(self, code: int, _status) -> None:
-        self.load()
+    def _finished(self, code: int, _status) -> None:
+        self._status = ""
+        self.busyChanged.emit()
+        self.reload()
         if code == 0:
-            self.output.setVisible(False)
-            self.status.setText("Done. " + self.status.text())
+            self._output = ""
+            self.outputChanged.emit()
+            self.message.emit("Done.", "positive")
         elif code in (126, 127):
-            self.status.setText("Cancelled: no password was given.")
+            self.message.emit("Cancelled: no password was given.", "information")
         else:
-            self.output.setVisible(True)
-            self.status.setText(f"That didn't work (exit code {code}). The details are below.")
+            self.message.emit(f"That didn't work (exit code {code}). The details are below.", "error")
 
-    def closeEvent(self, event) -> None:
-        if self.busy():
-            QMessageBox.information(self, APP_NAME, "An operation is still running. Wait until it has finished.")
-            event.ignore()
-            return
-        event.accept()
+
+def qml_file() -> Path:
+    return Path(__file__).resolve().with_name("qml") / "Main.qml"
 
 
 def main() -> int:
+    os.environ.setdefault("QT_QUICK_CONTROLS_STYLE", "org.kde.desktop")
     app = QApplication(sys.argv)
     app.setApplicationName(APP_NAME)
     app.setOrganizationName("Gumshoe.Tech")
     app.setDesktopFileName("chameleon-tweaks")
     icon = Path(__file__).with_name("chameleon-tweaks.svg")
     app.setWindowIcon(QIcon.fromTheme("chameleon-tweaks", QIcon(str(icon)) if icon.exists() else QIcon()))
-    window = TweaksWindow()
-    window.show()
+    backend = Backend()
+    engine = QQmlApplicationEngine()
+    engine.setInitialProperties({"backend": backend})
+    engine.load(QUrl.fromLocalFile(str(qml_file())))
+    if not engine.rootObjects():
+        print("The window couldn't be loaded. Are kf6-kirigami-imports and kirigami-addons6 installed?",
+              file=sys.stderr)
+        return 1
+    QTimer.singleShot(0, backend.reload)
     return app.exec()
 
 

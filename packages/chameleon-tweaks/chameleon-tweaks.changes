@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:32:15 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.4
+  * New window built with Kirigami and Kirigami Addons (FormCard), like
+    the other Chameleon apps: each app in a rounded card with its icon,
+    description and Open, Remove or Install; Check for New Apps and a
+    Lists menu in the header; notices and results as banners; zypper's
+    output in a Details card
+  * Requires kf6-kirigami-imports, kirigami-addons6, kf6-qqc2-desktop-style
+    and qt6-declarative-imports
+
+-------------------------------------------------------------------
 Thu Dec 10 06:10:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.3

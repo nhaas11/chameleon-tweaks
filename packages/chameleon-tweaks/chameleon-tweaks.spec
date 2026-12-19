@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-tweaks
-Version:        0.3
+Version:        0.4
 Release:        0
 Summary:        Install apps from Chameleon Tweaks: everyday system settings for openSUSE
 License:        MIT
@@ -17,6 +17,11 @@ Requires:       curl
 Requires:       gpg2
 Requires:       polkit
 Requires:       python3-qt6
+# The window: Kirigami, Kirigami Addons (FormCard) and Plasma's controls style
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
+Requires:       qt6-declarative-imports
 Requires:       rpm
 Requires:       zypper
 BuildArch:      noarch
@@ -41,6 +46,7 @@ offer, for example in a company setting.
 
 %install
 install -Dm755 app/chameleon_tweaks.py %{buildroot}%{_libexecdir}/%{name}/chameleon_tweaks.py
+install -Dm644 app/qml/Main.qml %{buildroot}%{_libexecdir}/%{name}/qml/Main.qml
 install -Dm644 app/chameleon-tweaks.svg %{buildroot}%{_libexecdir}/%{name}/chameleon-tweaks.svg
 install -Dm644 app/chameleon-tweaks.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/chameleon-tweaks.svg
 install -Dm644 app/chameleon-tweaks.desktop %{buildroot}%{_datadir}/applications/chameleon-tweaks.desktop
