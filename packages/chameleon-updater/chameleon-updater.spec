@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.13
+Version:        0.90
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -20,6 +20,8 @@ Requires:       polkit
 Requires:       python3-qt6
 Requires:       util-linux
 Requires:       zypper
+# reads signing keys before they are imported
+Requires:       gpg2
 Recommends:     snapper
 Recommends:     btrfsprogs
 Requires(post): coreutils

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Sat Dec 19 03:21:30 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .90
+  * Repositories tab: add (Packman, NVIDIA, Chameleon Tweaks, VS Code,
+    Chrome presets or any address), edit priority/name/enabled/refresh,
+    remove and refresh repositories; signing key shown and checked
+    before it is imported
+  * Switch packages to a repository (zypper dup --from --allow-vendor-change)
+  * Signing Keys tab: import keys from a file or address, remove keys
+- Requires gpg2
+
+-------------------------------------------------------------------
 Fri Dec 18 03:51:45 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .13
