@@ -2,17 +2,29 @@
 # spec file for package chameleon-sounds
 #
 # Copyright (c) 2026 Gumshoe.Tech
-# Released under the MIT License.
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+# Please submit bugfixes or comments via https://github.com/nhaas11/chameleon-sounds/issues
 #
 
+
 Name:           chameleon-sounds
-Version:        0.1
+Version:        0.1.1
 Release:        0
 Summary:        Sound library browser for KDE Plasma: search sounds by their metadata
 License:        MIT
 Group:          Productivity/Multimedia/Sound/Utilities
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  AppStream
 BuildRequires:  cmake >= 3.20
 BuildRequires:  gcc-c++
 BuildRequires:  kf6-extra-cmake-modules
@@ -62,6 +74,7 @@ and media keys control playback.
 %cmake_install
 
 %check
+appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/tech.gumshoe.ChameleonSounds.metainfo.xml
 %ctest
 
 %files
@@ -69,6 +82,7 @@ and media keys control playback.
 %doc README.md
 %{_bindir}/chameleon-sounds
 %{_datadir}/applications/chameleon-sounds.desktop
+%{_datadir}/metainfo/tech.gumshoe.ChameleonSounds.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/chameleon-sounds.svg
 %dir %{_datadir}/icons/hicolor
 %dir %{_datadir}/icons/hicolor/scalable

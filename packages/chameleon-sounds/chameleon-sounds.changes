@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 03:49:55 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.1.1
+  * Add AppStream metadata (tech.gumshoe.ChameleonSounds), so software
+    centres such as Discover can show the app
+- Validate the metadata in %check
+
+-------------------------------------------------------------------
 Fri Dec 18 07:07:16 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Initial package, 0.1
