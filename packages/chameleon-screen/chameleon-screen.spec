@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-screen
-Version:        0.3
+Version:        0.4
 Release:        0
 Summary:        Screen savers for KDE Plasma
 License:        MIT
@@ -23,10 +23,14 @@ BuildRequires:  cmake(Qt6DBus)
 BuildRequires:  cmake(Qt6Network)
 BuildRequires:  cmake(Qt6Qml)
 BuildRequires:  cmake(Qt6Quick)
-BuildRequires:  cmake(Qt6QuickWidgets)
+BuildRequires:  cmake(Qt6Test)
 BuildRequires:  cmake(Qt6Widgets)
 # The screen savers' QML: Qt Quick Shapes (Aurora) and the folder model (Photo Frame)
 Requires:       qt6-declarative-imports
+# The settings window: Kirigami and Kirigami Addons, with Plasma's look for the controls
+Requires:       kf6-kirigami-imports
+Requires:       kf6-qqc2-desktop-style
+Requires:       kirigami-addons6
 
 %description
 Part of Chameleon Tweaks: everyday system settings for openSUSE.

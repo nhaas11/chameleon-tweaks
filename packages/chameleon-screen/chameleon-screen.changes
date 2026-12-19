@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:59:06 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.4
+  * The settings window is rebuilt with Kirigami and Kirigami Addons,
+    in the style of the other Chameleon Tweaks apps, with the live
+    preview inside it
+  * Closing it with changes not applied asks whether to apply them
+
+-------------------------------------------------------------------
 Wed Dec 16 01:40:17 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.3
