@@ -14,6 +14,7 @@ Group:          System/GUI/KDE
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  desktop-file-utils
+BuildRequires:  python3
 BuildRequires:  python3-qt6
 Requires:       python3
 Requires:       python3-qt6

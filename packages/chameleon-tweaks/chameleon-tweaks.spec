@@ -14,6 +14,7 @@ Group:          System/Management
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  desktop-file-utils
+BuildRequires:  gpg2
 BuildRequires:  python3-qt6
 Requires:       curl
 Requires:       gpg2
