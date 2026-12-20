@@ -13,6 +13,8 @@ License:        MIT
 Group:          System/GUI/KDE
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  desktop-file-utils
+BuildRequires:  python3-qt6
 Requires:       python3
 Requires:       python3-qt6
 # The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
@@ -37,6 +39,7 @@ recent-files history or monitor layouts.
 
 %prep
 %autosetup
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' chameleon_carry.py
 
 %build
 # Nothing to build: a Python script.
@@ -52,6 +55,11 @@ cat > %{buildroot}%{_bindir}/chameleon-carry <<'SCRIPT'
 exec /usr/bin/python3 %{_libexecdir}/chameleon-carry/chameleon_carry.py "$@"
 SCRIPT
 chmod 755 %{buildroot}%{_bindir}/chameleon-carry
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-carry.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_carry tests.test_software
 
 %files
 %license LICENSE

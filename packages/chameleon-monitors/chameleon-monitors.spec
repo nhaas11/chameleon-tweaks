@@ -13,6 +13,8 @@ License:        MIT
 Group:          System/GUI/KDE
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  desktop-file-utils
+BuildRequires:  python3-qt6
 Requires:       kf6-kconfig
 Requires:       kwin6
 Requires:       python3-qt6
@@ -34,6 +36,7 @@ on. A small window lists the remembered apps.
 
 %prep
 %autosetup
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' chameleon_monitors.py
 
 %build
 # Nothing to build: a KWin script and a Python program.
@@ -52,6 +55,11 @@ cat > %{buildroot}%{_bindir}/chameleon-monitors <<'SCRIPT'
 exec /usr/bin/python3 %{_libexecdir}/chameleon-monitors/chameleon_monitors.py "$@"
 SCRIPT
 chmod 755 %{buildroot}%{_bindir}/chameleon-monitors
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-monitors.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_rules
 
 %files
 %license LICENSE

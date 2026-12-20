@@ -14,8 +14,9 @@ Group:          System/Management
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  systemd-rpm-macros
-# owns %{_datadir}/polkit-1/actions (Leap 16.0's build root lacks it otherwise)
+# owns %%{_datadir}/polkit-1/actions (Leap 16.0's build root lacks it otherwise)
 BuildRequires:  polkit
+BuildRequires:  desktop-file-utils
 Requires:       polkit
 Requires:       python3-qt6
 # The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
@@ -50,6 +51,7 @@ password dialog (pkexec).
 
 %prep
 %autosetup
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' tumbleweed_updater.py
 
 %build
 # Nothing to build: a Python script.
@@ -132,6 +134,9 @@ fi
 
 %postun
 %service_del_postun_without_restart tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/tumbleweed-updater.desktop
 
 %files
 %license LICENSE

@@ -13,6 +13,10 @@ License:        MIT
 Group:          System/Filesystems
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  desktop-file-utils
+BuildRequires:  python3-gobject
+BuildRequires:  python3-qt6
+BuildRequires:  typelib(Gio) = 2.0
 Requires:       dosfstools
 Requires:       e2fsprogs
 Requires:       exfatprogs
@@ -38,6 +42,7 @@ erase a drive completely and eject it.
 
 %prep
 %autosetup
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' chameleon_usb.py
 
 %build
 # Nothing to build: a Python script.
@@ -53,6 +58,11 @@ cat > %{buildroot}%{_bindir}/chameleon-usb <<'SCRIPT'
 exec /usr/bin/python3 %{_libexecdir}/chameleon-usb/chameleon_usb.py "$@"
 SCRIPT
 chmod 755 %{buildroot}%{_bindir}/chameleon-usb
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-usb.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_logic
 
 %files
 %license LICENSE

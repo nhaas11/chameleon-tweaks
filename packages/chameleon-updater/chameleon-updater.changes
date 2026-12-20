@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sun Dec 20 04:47:05 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Packaging: validate the desktop file in %check
+- Packaging: start the scripts with /usr/bin/python3, not /usr/bin/env
+
+-------------------------------------------------------------------
 Sat Dec 19 17:28:05 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .92

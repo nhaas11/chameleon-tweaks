@@ -13,6 +13,8 @@ License:        MIT
 Group:          Productivity/Multimedia/Video/Editors and Convertors
 URL:            https://codeberg.org/gumshoetech/Chameleon-Resolve-Helper
 Source0:        %{url}/archive/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  desktop-file-utils
+BuildRequires:  python3
 Requires:       pciutils
 Requires:       python3
 Requires:       python3-qt6
@@ -43,6 +45,8 @@ affiliated with Blackmagic Design.
 # Codeberg's archive folder has no version in its name: unpack whatever the top folder is called
 %setup -q -c -T
 tar xf %{SOURCE0} --strip-components=1
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' resolve_helper_gui.py resolve_installer.py
+sed -i '1s|^#!/usr/bin/env bash$|#!/usr/bin/bash|' install-resolve.sh
 
 %build
 # Nothing to build: Python scripts.
@@ -62,6 +66,11 @@ cat > %{buildroot}%{_bindir}/chameleon-resolve-helper <<'EOF'
 exec /usr/bin/python3 %{_libexecdir}/chameleon-resolve-helper/resolve_helper_gui.py "$@"
 EOF
 chmod 755 %{buildroot}%{_bindir}/chameleon-resolve-helper
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-resolve-helper.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_installer
 
 %files
 %license LICENSE

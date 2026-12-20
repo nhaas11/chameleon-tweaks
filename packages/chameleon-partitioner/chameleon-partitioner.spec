@@ -14,6 +14,9 @@ Group:          System/Filesystems
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  polkit
+BuildRequires:  desktop-file-utils
+BuildRequires:  libstorage-ng-python3
+BuildRequires:  python3-qt6
 Requires:       kf6-kirigami-imports
 Requires:       kf6-qqc2-desktop-style
 Requires:       libstorage-ng-python3
@@ -45,6 +48,8 @@ you apply it; anything in use is protected.
 
 %prep
 %autosetup
+# The window's module is started by the launcher, not run directly
+sed -i '1{/^#!/d}' chameleon_partitioner.py
 
 %build
 # Nothing to build: Python scripts.
@@ -57,6 +62,11 @@ install -Dm755 chameleon-partitioner %{buildroot}%{_bindir}/chameleon-partitione
 install -Dm644 chameleon-partitioner.desktop %{buildroot}%{_datadir}/applications/chameleon-partitioner.desktop
 install -Dm644 chameleon-partitioner.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/chameleon-partitioner.svg
 install -Dm644 tech.gumshoe.chameleon-partitioner.policy %{buildroot}%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-partitioner.policy
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-partitioner.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_partitioner
 
 %files
 %license LICENSE

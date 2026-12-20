@@ -13,6 +13,8 @@ License:        MIT
 Group:          System/Management
 URL:            https://github.com/nhaas11/%{name}
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
+BuildRequires:  desktop-file-utils
+BuildRequires:  python3-qt6
 Requires:       curl
 Requires:       gpg2
 Requires:       polkit
@@ -40,6 +42,7 @@ offer, for example in a company setting.
 
 %prep
 %autosetup
+sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' app/chameleon_tweaks.py
 
 %build
 # Nothing to build: a Python script.
@@ -57,6 +60,11 @@ exec /usr/bin/python3 %{_libexecdir}/chameleon-tweaks/chameleon_tweaks.py "$@"
 EOF
 chmod 755 %{buildroot}%{_bindir}/chameleon-tweaks
 mkdir -p %{buildroot}%{_datadir}/%{name}/catalogs.d %{buildroot}%{_sysconfdir}/%{name}/catalogs.d
+
+%check
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-tweaks.desktop
+# The logic tests (the window tests need a desktop session)
+QT_QPA_PLATFORM=offscreen python3 -m unittest -v tests.test_catalogs
 
 %files
 %license LICENSE
