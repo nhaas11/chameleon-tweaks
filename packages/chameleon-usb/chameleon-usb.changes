@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 19 16:30:00 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to 0.2.1
+  * On read-only systems (Kalpa, Aeon, MicroOS) a missing format
+    program is explained with transactional-update and a restart
+  * README: installing on Kalpa
+
+-------------------------------------------------------------------
 Sat Dec 19 16:18:27 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to 0.2

@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-usb
-Version:        0.2
+Version:        0.2.1
 Release:        0
 Summary:        Format USB drives and memory cards
 License:        MIT
