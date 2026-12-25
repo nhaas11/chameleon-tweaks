@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.92
+Version:        0.93
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -17,6 +17,7 @@ BuildRequires:  systemd-rpm-macros
 # owns %%{_datadir}/polkit-1/actions (Leap 16.0's build root lacks it otherwise)
 BuildRequires:  polkit
 BuildRequires:  desktop-file-utils
+BuildRequires:  python3
 Requires:       polkit
 Requires:       python3-qt6
 # The window: Kirigami and Kirigami Addons (QML), with Plasma's look for the controls
@@ -29,6 +30,8 @@ Requires:       zypper
 # reads signing keys before they are imported
 Requires:       gpg2
 Recommends:     snapper
+# the TV notice in Plasma Bigscreen is drawn above full-screen apps with it
+Recommends:     layer-shell-qt6-imports
 Recommends:     btrfsprogs
 Requires(post): coreutils
 Suggests:       flatpak
@@ -59,7 +62,13 @@ sed -i '1s|^#!/usr/bin/env python3$|#!/usr/bin/python3|' tumbleweed_updater.py
 %install
 install -Dm755 tumbleweed_updater.py %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed_updater.py
 install -Dm644 qml/Main.qml %{buildroot}%{_libexecdir}/tumbleweed-updater/qml/Main.qml
+install -Dm644 qml/TvNotice.qml %{buildroot}%{_libexecdir}/tumbleweed-updater/qml/TvNotice.qml
+install -Dm644 qml/TvNoticeLayer.qml %{buildroot}%{_libexecdir}/tumbleweed-updater/qml/TvNoticeLayer.qml
+install -Dm644 qml/TvUpdate.qml %{buildroot}%{_libexecdir}/tumbleweed-updater/qml/TvUpdate.qml
+install -Dm644 chameleon-updater-tv.desktop %{buildroot}%{_datadir}/applications/chameleon-updater-tv.desktop
+install -Dm644 chameleon-updater-tv-notice.desktop %{buildroot}%{_sysconfdir}/xdg/autostart/chameleon-updater-tv-notice.desktop
 install -Dm755 chameleon-updater-helper %{buildroot}%{_libexecdir}/tumbleweed-updater/chameleon-updater-helper
+install -Dm755 chameleon-updater-install %{buildroot}%{_libexecdir}/tumbleweed-updater/chameleon-updater-install
 install -Dm644 tumbleweed-updater.svg %{buildroot}%{_libexecdir}/tumbleweed-updater/tumbleweed-updater.svg
 install -Dm644 tech.gumshoe.chameleon-updater.policy %{buildroot}%{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-updater.policy
 install -Dm644 CHANGELOG.txt %{buildroot}%{_libexecdir}/tumbleweed-updater/CHANGELOG.txt
@@ -133,10 +142,19 @@ fi
 %service_del_preun tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer
 
 %postun
+# Removing the package: remove the password-free rule it may have written (Preferences)
+if [ "$1" = 0 ]; then
+    rm -f /etc/polkit-1/rules.d/49-chameleon-updater.rules /var/lib/chameleon-updater/password-free-users
+    rmdir /var/lib/chameleon-updater 2>/dev/null || :
+fi
 %service_del_postun_without_restart tumbleweed-updater-refresh.service tumbleweed-updater-refresh.timer
 
 %check
 desktop-file-validate %{buildroot}%{_datadir}/applications/tumbleweed-updater.desktop
+desktop-file-validate %{buildroot}%{_datadir}/applications/chameleon-updater-tv.desktop
+desktop-file-validate %{buildroot}%{_sysconfdir}/xdg/autostart/chameleon-updater-tv-notice.desktop
+# the update installer's arguments and the password-free rule (no root or Qt needed)
+python3 tests/test_install.py
 
 %files
 %license LICENSE
@@ -144,6 +162,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/tumbleweed-updater.de
 %{_bindir}/tumbleweed-updater
 %{_libexecdir}/tumbleweed-updater/
 %{_datadir}/applications/tumbleweed-updater.desktop
+%{_datadir}/applications/chameleon-updater-tv.desktop
+%config %{_sysconfdir}/xdg/autostart/chameleon-updater-tv-notice.desktop
 %{_datadir}/polkit-1/actions/tech.gumshoe.chameleon-updater.policy
 %{_datadir}/icons/hicolor/scalable/apps/tumbleweed-updater.svg
 %dir %{_datadir}/icons/hicolor

@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Fri Dec 25 23:21:30 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .93
+  * Plasma Bigscreen: an "Updates available" notice on the TV, which
+    waits while media plays
+  * Update Now: a full-screen update page for the remote
+  * Preferences: install updates without asking for the password,
+    through a polkit rule for a program that only installs updates
+- Packaging: install chameleon-updater-install, the TV page and tile,
+  the notice's autostart entry; Recommends layer-shell-qt6-imports;
+  run the installer tests in %check; remove the password-free rule
+  when the package is removed
+
+-------------------------------------------------------------------
 Sun Dec 20 04:47:05 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Packaging: validate the desktop file in %check
