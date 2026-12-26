@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Sat Dec 26 23:15:18 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
+
+- Update to Beta .94
+  * Cockpit hides its Software Updates page while PackageKit is
+    masked, so the Health card no longer waits for ever
+- Packaging: install /etc/cockpit/packagekit.override.json
+
+-------------------------------------------------------------------
 Fri Dec 25 23:21:30 UTC 2026 - Gumshoe.Tech <gumshoetech@proton.me>
 
 - Update to Beta .93

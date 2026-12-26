@@ -6,7 +6,7 @@
 #
 
 Name:           chameleon-updater
-Version:        0.93
+Version:        0.94
 Release:        0
 Summary:        Desktop updater for openSUSE Tumbleweed and Leap
 License:        MIT
@@ -74,6 +74,8 @@ install -Dm644 tech.gumshoe.chameleon-updater.policy %{buildroot}%{_datadir}/pol
 install -Dm644 CHANGELOG.txt %{buildroot}%{_libexecdir}/tumbleweed-updater/CHANGELOG.txt
 install -Dm644 tumbleweed-updater.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/tumbleweed-updater.svg
 install -Dm644 tumbleweed-updater.desktop %{buildroot}%{_datadir}/applications/tumbleweed-updater.desktop
+# Cockpit shows its Software Updates page only while PackageKit is on
+install -Dm644 cockpit-packagekit.override.json %{buildroot}%{_sysconfdir}/cockpit/packagekit.override.json
 install -Dm644 tumbleweed-updater-refresh.service %{buildroot}%{_unitdir}/tumbleweed-updater-refresh.service
 install -Dm644 tumbleweed-updater-refresh.timer %{buildroot}%{_unitdir}/tumbleweed-updater-refresh.timer
 # Turn the refresh timer on when the package is first installed
@@ -172,5 +174,7 @@ python3 tests/test_install.py
 %{_unitdir}/tumbleweed-updater-refresh.service
 %{_unitdir}/tumbleweed-updater-refresh.timer
 %{_presetdir}/90-%{name}.preset
+%dir %{_sysconfdir}/cockpit
+%config(noreplace) %{_sysconfdir}/cockpit/packagekit.override.json
 
 %changelog
